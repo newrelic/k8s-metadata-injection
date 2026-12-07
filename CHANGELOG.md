@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### security
+## v1.47.0 - 2026-12-07
+
+### 🛡️ Security notices
 - Upgrade all Alpine base image packages at build time, picking up openssl 3.5.9-r1 and zlib 1.4-r0 (CVE-2026-4738, CVE-2026-107496, CVE-2026-95691, CVE-2026-95692, CVE-2026-88822, CVE-2026-88823) @sachin-shankar [#770](https://github.com/newrelic/k8s-metadata-injection/pull/770)
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.4
+- Updated alpine to v3.25.0
 
 ## v1.46.0 - 2026-11-09
 
