@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### enhancement
+- Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the chart can run with `automountServiceAccountToken: false`. When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the `admission-create` and `admission-patch` Job containers; the webhook server does not call the Kubernetes API and gets no mount.
+
 ## v1.47.0 - 2026-12-07
 
 ### 🛡️ Security notices
