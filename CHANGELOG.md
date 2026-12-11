@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### enhancement
+- Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the chart can run with `automountServiceAccountToken: false`. When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the `admission-create` and `admission-patch` Job containers; the webhook server does not call the Kubernetes API and gets no mount. [#772](https://github.com/newrelic/k8s-metadata-injection/pull/772)
+
+### bugfix
+- Stop rendering an empty `caBundle` in the `MutatingWebhookConfiguration`. The `kube-webhook-certgen` patch job owns that field, and Helm 4 server-side apply failed `helm upgrade` with a field conflict.
+
 ## v1.47.0 - 2026-12-07
 
 ### 🛡️ Security notices

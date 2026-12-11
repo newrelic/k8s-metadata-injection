@@ -35,6 +35,7 @@ Options that can be defined globally include `affinity`, `nodeSelector`, `tolera
 | certManager.enabled | bool | `false` | Use cert manager for webhook certs |
 | certManager.rootCertificateDuration | string | `"43800h"` | Sets the root certificate duration. Defaults to 43800h (5 years). |
 | certManager.webhookCertificateDuration | string | `"8760h"` | Sets certificate duration. Defaults to 8760h (1 year). |
+| automountServiceAccountToken | bool | Not set, the Kubernetes default (`true`) applies. | Sets `automountServiceAccountToken` on the ServiceAccount and on the pods created by the chart. When `false` the kubelet does not mount a ServiceAccount token, so the certificate Jobs (`admission-create` and `admission-patch`) cannot reach the Kubernetes API unless `projectedServiceAccountToken` is enabled. The webhook server itself does not call the Kubernetes API. |
 | cluster | string | `""` | Name of the Kubernetes cluster monitored. Can be configured also with `global.cluster` |
 | containerSecurityContext | object | `{}` | Sets security context (at container level). Can be configured also with `global.containerSecurityContext` |
 | customTLSCertificate | bool | `false` | Use custom tls certificates for the webhook, or let the chart handle it automatically. Ref: https://docs.newrelic.com/docs/integrations/kubernetes-integration/link-your-applications/link-your-applications-kubernetes#configure-injection |
@@ -62,6 +63,10 @@ Options that can be defined globally include `affinity`, `nodeSelector`, `tolera
 | ports.health | int | `8080` | Port for health check endpoint (HTTP) |
 | ports.webhook | int | `8443` | Port on which the webhook server listens (TLS/HTTPS) |
 | priorityClassName | string | `""` | Sets pod's priorityClassName. Can be configured also with `global.priorityClassName` |
+| projectedServiceAccountToken | object | See `values.yaml` | Mounts a projected ServiceAccount token (plus the cluster CA and the namespace) only in the containers that talk to the Kubernetes API (the `admission-create` and `admission-patch` Job containers), at the path where client-go expects it. Requires `automountServiceAccountToken: false`. |
+| projectedServiceAccountToken.audience | string | `""` | Audience of the token. Empty means the API server audience. |
+| projectedServiceAccountToken.enabled | bool | `false` | Whether to add the projected token volume. |
+| projectedServiceAccountToken.expirationSeconds | int | `3600` | Lifetime of the token in seconds. The kubelet renews it before it expires. Must be at least 600. |
 | provider | string | `nil` | The provider that you are deploying your cluster on. Sets config options providers that are known to have constraints. |
 | rbac.pspEnabled | bool | `false` | Whether the chart should create Pod Security Policy objects. |
 | replicas | int | `1` |  |

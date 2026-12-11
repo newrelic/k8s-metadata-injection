@@ -45,16 +45,29 @@ spec:
             - --secret-name={{ include "nri-metadata-injection.fullname.admission" . }}
             - --patch-failure-policy=Ignore
             - --patch-validating=false
-          {{- if .Values.jobImage.volumeMounts }}
+          {{- if or .Values.jobImage.volumeMounts (include "nri-metadata-injection.projectedToken.enabled" .) }}
           volumeMounts:
-          {{- .Values.jobImage.volumeMounts | toYaml | nindent 10 }}
+          {{- with .Values.jobImage.volumeMounts }}
+          {{- toYaml . | nindent 10 }}
           {{- end }}
-      {{- if .Values.jobImage.volumes }}
+          {{- if include "nri-metadata-injection.projectedToken.enabled" . }}
+          {{- include "nri-metadata-injection.projectedToken.volumeMount" . | nindent 10 }}
+          {{- end }}
+          {{- end }}
+      {{- if or .Values.jobImage.volumes (include "nri-metadata-injection.projectedToken.enabled" .) }}
       volumes:
-      {{- .Values.jobImage.volumes | toYaml | nindent 8 }}
+      {{- with .Values.jobImage.volumes }}
+      {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if include "nri-metadata-injection.projectedToken.enabled" . }}
+      {{- include "nri-metadata-injection.projectedToken.volume" . | nindent 8 }}
+      {{- end }}
       {{- end }}
       restartPolicy: OnFailure
       serviceAccountName: {{ include "nri-metadata-injection.fullname.admission.serviceAccount" . }}
+      {{- with include "nri-metadata-injection.automountServiceAccountToken" . }}
+      {{ . }}
+      {{- end }}
       {{- with include "nri-metadata-injection.securityContext.pod" . }}
       securityContext:
         {{- . | nindent 8 }}
