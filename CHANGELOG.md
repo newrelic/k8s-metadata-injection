@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v1.47.1 - 2026-12-14
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.5
+- Updated go 0.x dependencies to v0.37.4
+
 ## v1.47.0 - 2026-12-07
 
 ### 🛡️ Security notices
