@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v1.47.2 - 2026-12-21
+
+### ⛓️ Dependencies
+- Updated alpine to v3.25.1
+
 ## v1.47.1 - 2026-12-14
 
 ### ⛓️ Dependencies
